@@ -1,0 +1,93 @@
+<resources>
+
+    <!-- App Info -->
+    <string name="app_name">Family Wallet</string>
+    <string name="app_tagline">Smart Financial Management</string>
+    <string name="app_logo_desc">Family Wallet App Logo</string>
+    <string name="version_info">Version 1.0.0</string>
+    <string name="back_button_desc">Back Button</string>
+
+
+    <!-- Login Screen -->
+    <string name="login_title">Welcome Back</string>
+    <string name="email_hint">Email Address</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login_button">LOGIN</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="or_login_with">or login with</string>
+    <string name="google_login">Google</string>
+    <string name="facebook_login">Facebook</string>
+
+    <!-- Validation Messages -->
+    <string name="error_email_required">Email is required</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+
+    <!-- Messages -->
+    <string name="msg_login_success">Login successful!</string>
+    <string name="msg_login_failed">Login failed. Please check your credentials.</string>
+    <string name="msg_loading">Please wait...</string>
+
+
+    <!-- Registration Screen -->
+    <string name="create_account">Create Account</string>
+    <string name="fill_details">Fill in your details to get started</string>
+    <string name="full_name">Full Name</string>
+    <string name="email_address">Email Address</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="agree_terms">I agree to the Terms and Conditions</string>
+    <string name="create_account_button">CREATE ACCOUNT</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="login_here">Login here</string>
+    <string name="or_register_with">or register with</string>
+    <string name="google_register">Google</string>
+    <string name="facebook_register">Facebook</string>
+
+    <!-- Validation Messages -->
+    <string name="error_name_required">Name is required</string>
+    <string name="error_name_invalid">Please enter a valid name</string>
+
+    <string name="error_phone_required">Phone number is required</string>
+    <string name="error_invalid_phone">Please enter a valid phone number</string>
+    >
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_terms_not_accepted">Please accept terms and conditions</string>
+
+    <!-- Messages -->
+    <string name="msg_registration_success">Registration successful! Please verify your email.</string>
+    <string name="msg_registration_failed">Registration failed. Please try again.</string>
+
+    <string name="msg_email_sent">Verification email sent!</string>
+
+
+    <!-- Forgot Password Screen -->
+    <string name="forgot_password_title">Forgot Password?</string>
+    <string name="forgot_password_icon_desc">Forgot password icon</string>
+    <string name="forgot_password_instructions">Enter your email address and we\'ll send you a link to reset your password</string>
+    <string name="reset_password_button">SEND RESET LINK</string>
+    <string name="remember_password">Remember your password?</string>
+
+
+    <!-- Messages -->
+    <string name="msg_reset_email_sent">Reset link sent to your email</string>
+    <string name="msg_reset_email_failed">Failed to send reset email</string>
+    <string name="msg_check_email">Please check your email for password reset instructions</string>
+    <string name="msg_email_not_found">No account found with this email</string>
+    <string name="msg_sending_email">Sending reset link...</string>
+    <string name="msg_invalid_email">Please enter a valid email address</string>
+
+    <!-- Success Dialog -->
+    <string name="success_icon_desc">Success icon</string>
+    <string name="reset_email_sent_title">Check Your Email</string>
+    <string name="reset_email_sent_message">We\'ve sent password reset instructions to your email address. Please check your inbox and follow the link to reset your password.</string>
+    <string name="ok_button">OK</string>
+
+    <!-- Colors -->
+    <string name="success_color">#4CAF50</string>
+
+</resources>
