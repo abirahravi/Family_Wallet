@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/backround_img"
+    android:background="@drawable/backround_img">
 
-
-
-    >
-
-    <!-- Logo and App Name Container -->
     <LinearLayout
         android:layout_width="245dp"
         android:layout_height="319dp"
@@ -18,7 +11,6 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <!-- App Logo -->
         <ImageView
             android:id="@+id/logo_image"
             android:layout_width="202dp"
@@ -26,7 +18,6 @@
             android:contentDescription="@string/app_logo_desc"
             android:src="@drawable/logo" />
 
-        <!-- App Name -->
         <TextView
             android:id="@+id/app_name_text"
             android:layout_width="wrap_content"
@@ -37,7 +28,6 @@
             android:textSize="32sp"
             android:textStyle="bold" />
 
-        <!-- App Tagline -->
         <TextView
             android:id="@+id/tagline_text"
             android:layout_width="wrap_content"
@@ -46,10 +36,8 @@
             android:text="@string/app_tagline"
             android:textColor="@color/primary_text_color"
             android:textSize="16sp" />
-
     </LinearLayout>
 
-    <!-- Loading Progress Bar -->
     <ProgressBar
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"
@@ -59,7 +47,6 @@
         android:layout_marginBottom="40dp"
         android:indeterminateTint="@color/primary_color" />
 
-    <!-- Version Info -->
     <TextView
         android:id="@+id/version_text"
         android:layout_width="wrap_content"

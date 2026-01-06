@@ -6,11 +6,7 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -29,7 +25,6 @@ public class LoginActivity extends AppCompatActivity {
 
     // Firebase Authentication
     private FirebaseAuth mAuth;
-
 
     private boolean isEmailValid = false;
     private boolean isPasswordValid = false;
@@ -197,19 +192,11 @@ public class LoginActivity extends AppCompatActivity {
                         // Login successful
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            // Check if email is verified
-                            if (user.isEmailVerified()) {
-                                // Email verified, proceed to main activity
-                                Toast.makeText(LoginActivity.this,
-                                        R.string.msg_login_success, Toast.LENGTH_SHORT).show();
-                                navigateToMainActivity();
-                            } else {
-                                // Email not verified
-                                Toast.makeText(LoginActivity.this,
-                                        "Please verify your email first", Toast.LENGTH_LONG).show();
-                                mAuth.signOut();
-                                resetLoginButton();
-                            }
+                            // REMOVED EMAIL VERIFICATION CHECK
+                            // Directly navigate to MainActivity
+                            Toast.makeText(LoginActivity.this,
+                                    R.string.msg_login_success, Toast.LENGTH_SHORT).show();
+                            navigateToMainActivity();
                         }
                     } else {
                         // Login failed
@@ -247,6 +234,4 @@ public class LoginActivity extends AppCompatActivity {
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
     }
-
-    }
-
+}

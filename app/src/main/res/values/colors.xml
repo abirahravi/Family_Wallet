@@ -18,18 +18,29 @@
     <!-- Status Bar Color -->
     <color name="status_bar_color">#1976D2</color>
 
+    <color name="income_light">#E8F5E9</color>
+    <color name="expense_light">#FFEBEE</color>
 
+    <color name="button_background">#F5F5F5</color>
 
-
+    <!-- Investment colors -->
+    <color name="investment_color">#FF9800</color>  <!-- Orange -->
+    <color name="investment_color_light">#FFF3E0</color>
+    <color name="investment_color_dark">#F57C00</color>
     <!-- Error Color -->
     <color name="error_color">#F44336</color>
 
     <!-- Add to res/values/colors.xml -->
     <color name="success_color">#4CAF50</color>
     <color name="warning_color">#FF9800</color>
+    <color name="input_border">#E0E0E0</color>
 
 
+    <!-- Income colors -->
 
+    <color name="income_dark">#388E3C</color>
+
+    <!-- Input border -->
 
 
     <!-- Financial Colors -->

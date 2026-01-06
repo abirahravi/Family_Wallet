@@ -12,10 +12,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Family_Wallet">
         <activity
-            android:name=".MainActivity"
+            android:name=".AddExpenseActivity"
             android:exported="false" />
         <activity
-            android:name=".HomePageActivity"
+            android:name=".AddIncomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".EmailVerificationActivity"
@@ -34,10 +40,10 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
     </application>
 
 </manifest>

@@ -7,7 +7,18 @@
     <string name="version_info">Version 1.0.0</string>
     <string name="back_button_desc">Back Button</string>
 
-
+    <string-array name="categories_array">
+        <item>Food &amp; Dining</item>
+        <item>Shopping</item>
+        <item>Transportation</item>
+        <item>Entertainment</item>
+        <item>Bills &amp; Utilities</item>
+        <item>Healthcare</item>
+        <item>Education</item>
+        <item>Investment</item>
+        <item>Salary</item>
+        <item>Other</item>
+    </string-array>
     <!-- Login Screen -->
     <string name="login_title">Welcome Back</string>
     <string name="email_hint">Email Address</string>
@@ -89,5 +100,26 @@
 
     <!-- Colors -->
     <string name="success_color">#4CAF50</string>
+
+    <string-array name="income_sources_array">
+        <item>Salary</item>
+        <item>Freelance</item>
+        <item>Business</item>
+        <item>Investment</item>
+        <item>Rental Income</item>
+        <item>Bonus</item>
+        <item>Gift</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="payment_methods_array">
+        <item>Cash</item>
+        <item>Bank Transfer</item>
+        <item>UPI</item>
+        <item>Credit Card</item>
+        <item>Debit Card</item>
+        <item>Cheque</item>
+        <item>Other</item>
+    </string-array>
 
 </resources>

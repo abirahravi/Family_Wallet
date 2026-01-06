@@ -25,37 +25,43 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // 1. Setup Theme and Fullscreen
         setTheme(R.style.SplashTheme);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
-        setContentView(R.layout.activity_main); // splash layout
+        // 2. IMPORTANT FIX: Use the splash layout, not activity_main
+        setContentView(R.layout.activity_splash);
 
+        // 3. Initialize Views
         logoImage = findViewById(R.id.logo_image);
         appNameText = findViewById(R.id.app_name_text);
         taglineText = findViewById(R.id.tagline_text);
         versionText = findViewById(R.id.version_text);
 
+        // 4. Start Animations
         startAnimations();
 
+        // 5. Check Firebase Auth
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
+        // 6. Transition Logic
         new Handler().postDelayed(() -> {
-
             if (user != null) {
-                // ✅ User already logged in
-                startActivity(new Intent(this, MainActivity.class));
+                // User logged in
+                startActivity(new Intent(SplashActivity.this, MainActivity.class));
             } else {
-                // ❌ Not logged in
-                startActivity(new Intent(this, LoginActivity.class));
+                // Not logged in
+                startActivity(new Intent(SplashActivity.this, LoginActivity.class));
             }
-
             finish();
-
         }, SPLASH_TIME_OUT);
     }
 
     private void startAnimations() {
+        // Double check: if layout wasn't set right, these would be null
+        if (logoImage == null || appNameText == null || taglineText == null) return;
+
         Animation fadeIn = AnimationUtils.loadAnimation(this, R.anim.fade_in);
         Animation slideUp = AnimationUtils.loadAnimation(this, R.anim.slide_up);
         Animation bounce = AnimationUtils.loadAnimation(this, R.anim.bounce);
@@ -63,10 +69,14 @@ public class SplashActivity extends AppCompatActivity {
         logoImage.startAnimation(fadeIn);
         appNameText.startAnimation(slideUp);
 
-        new Handler().postDelayed(() ->
-                taglineText.startAnimation(fadeIn), 500);
+        // Delay tagline animation
+        new Handler().postDelayed(() -> {
+            if (taglineText != null) taglineText.startAnimation(fadeIn);
+        }, 500);
 
-        new Handler().postDelayed(() ->
-                logoImage.startAnimation(bounce), 1000);
+        // Delay bounce animation
+        new Handler().postDelayed(() -> {
+            if (logoImage != null) logoImage.startAnimation(bounce);
+        }, 1000);
     }
 }

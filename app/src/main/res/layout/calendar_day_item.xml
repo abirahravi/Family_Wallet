@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/day_number"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:gravity="center"
+        android:text="15"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:background="?selectableItemBackground"
+        android:backgroundTint="#00000000"
+        app:backgroundTint="@color/transparent" />
+
+    <!-- Expense Indicator Dots -->
+    <LinearLayout
+        android:id="@+id/expense_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/expense_color" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/expense_color" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/expense_color" />
+
+    </LinearLayout>
+
+    <!-- Income Indicator Dots -->
+    <LinearLayout
+        android:id="@+id/income_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/income_color" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/income_color" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginHorizontal="1dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/income_color" />
+
+    </LinearLayout>
+
+</LinearLayout>
