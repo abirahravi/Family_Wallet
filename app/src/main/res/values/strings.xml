@@ -1,5 +1,8 @@
 <resources>
-
+    <string name="language_settings">Language Settings</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="select_language">Select Language</string>
+    <string name="language_changed">Language changed to %s</string>
     <!-- App Info -->
     <string name="app_name">Family Wallet</string>
     <string name="app_tagline">Smart Financial Management</string>
@@ -121,5 +124,71 @@
         <item>Cheque</item>
         <item>Other</item>
     </string-array>
+
+    <string-array name="expense_categories_array">
+        <item>Food &amp; Dining</item>
+        <item>Shopping</item>
+        <item>Transportation</item>
+        <item>Entertainment</item>
+        <item>Bills &amp; Utilities</item>
+        <item>Healthcare</item>
+        <item>Education</item>
+        <item>Rent</item>
+        <item>Home Maintenance</item>
+        <item>Personal Care</item>
+        <item>Travel</item>
+        <item>Groceries</item>
+        <item>Insurance</item>
+        <item>Taxes</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="expense_payment_methods_array">
+        <item>Cash</item>
+        <item>Credit Card</item>
+        <item>Debit Card</item>
+        <item>UPI</item>
+        <item>Bank Transfer</item>
+        <item>Wallet</item>
+        <item>Cheque</item>
+        <item>Other</item>
+    </string-array>
+    <string name="profile">Profile</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="personal_information">Personal Information</string>
+    <string name="account_settings">Account Settings</string>
+    <string name="security">Security</string>
+    <string name="notifications">Notifications</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="about">About</string>
+    <string name="logout">Logout</string>
+    <string name="back">Back</string>
+
+    <string name="save">Save</string>
+
+    <string name="gender">Gender</string>
+    <string name="date_of_birth">Date of Birth</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="remove_picture">Remove Picture</string>
+    <string name="select_gender">Select Gender</string>
+    <string name="select_date">Select Date</string>
+    <string name="empty_blocked_users">\n\n</string>
+    <string name="empty_login_history" />
+    <!-- Change Password Strings -->
+    <string name="change_password">Change Password</string>
+    <string name="current_password">Current Password</string>
+    <string name="new_password">New Password</string>
+    <string name="confirm_new_password">Confirm New Password</string>
+    <string name="password_changed_successfully">Password changed successfully!</string>
+    <string name="password_change_failed">Failed to change password</string>
+    <string name="weak_password">Password should be at least 6 characters</string>
+    <string name="current_password_required">Current password is required</string>
+    <string name="new_password_required">New password is required</string>
+    <string name="confirm_password_required">Confirm password is required</string>
+    <string name="passwords_dont_match">Passwords don\'t match</string>
+    <string name="wrong_current_password">Current password is incorrect</string>
+    <string name="change_password_button">Change Password</string>
 
 </resources>

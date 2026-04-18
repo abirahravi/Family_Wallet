@@ -86,49 +86,49 @@
             app:cardBackgroundColor="@android:color/white">
 
             <LinearLayout
-                android:padding="24dp"
-                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
 
                 <!-- Amount -->
                 <TextView
-                    android:text="Amount"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Amount"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/amount_input_layout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:hint="₹ 0.00"
-                    app:startIconDrawable="@drawable/ic_rupee"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="₹ 0.00"
+                    app:startIconDrawable="@drawable/ic_rupee">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/amount_input"
-                        android:inputType="numberDecimal"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Source -->
                 <TextView
-                    android:text="Income Source"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Income Source"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/source_input_layout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:hint="Select source"
-                    app:startIconDrawable="@drawable/ic_source"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="Select source"
+                    app:startIconDrawable="@drawable/ic_source">
 
                     <Spinner
                         android:id="@+id/income_source_spinner"
@@ -139,66 +139,66 @@
 
                 <!-- Description -->
                 <TextView
-                    android:text="Description"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Description"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/description_input_layout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:hint="Add description (optional)"
-                    app:startIconDrawable="@drawable/ic_description"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="Add description (optional)"
+                    app:startIconDrawable="@drawable/ic_description">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/description_input"
-                        android:maxLines="3"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:maxLines="3" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Date -->
                 <TextView
-                    android:text="Date"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Date"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/date_input_layout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:hint="Select date"
-                    app:startIconDrawable="@drawable/ic_calendar"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="Select date"
+                    app:startIconDrawable="@drawable/ic_calendar">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/date_input"
-                        android:focusable="false"
-                        android:clickable="true"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="false" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Payment -->
                 <TextView
-                    android:text="Payment Method"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Payment Method"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/payment_method_layout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:hint="Select payment method"
-                    app:startIconDrawable="@drawable/ic_payment"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="Select payment method"
+                    app:startIconDrawable="@drawable/ic_payment">
 
                     <Spinner
                         android:id="@+id/payment_method_spinner"
@@ -210,11 +210,11 @@
                 <!-- Save -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/save_button"
-                    android:text="Save Income"
-                    android:textColor="@android:color/white"
-                    android:backgroundTint="@color/income_color"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
+                    android:backgroundTint="@color/income_color"
+                    android:text="Save Income"
+                    android:textColor="@android:color/white"
                     app:cornerRadius="24dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>

@@ -1,22 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/day_container"
-    android:layout_width="0dp"
-    android:layout_height="50dp"
-    android:layout_weight="1"
+    android:id="@+id/day_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:gravity="center"
-    android:orientation="vertical">
+    android:padding="4dp">
+
     <TextView
-        android:id="@+id/day_number"
+        android:id="@+id/day_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="1"
-        android:textSize="14sp" />
-    <View
-        android:id="@+id/day_indicator"
-        android:layout_width="4dp"
-        android:layout_height="4dp"
-        android:layout_marginTop="2dp"
-        android:background="#2196F3"
-        android:visibility="gone" />
+        android:textSize="14sp"
+        android:textStyle="normal" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="2dp">
+
+        <!-- Transaction indicator (blue/green dot) -->
+        <View
+            android:id="@+id/dot_indicator"
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/bg_transaction_dot"
+            android:visibility="gone" />
+
+        <!-- Loan indicator (orange dot) -->
+        <View
+            android:id="@+id/loan_indicator"
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:background="@drawable/bg_loan_dot"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
 </LinearLayout>

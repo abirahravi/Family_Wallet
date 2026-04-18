@@ -1,135 +1,479 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
+
+
+
+
+        <!-- Background Colors -->
+        <color name="background_color">#F5F5F5</color>
+        <color name="white">#FFFFFF</color>
+
+
+
+
+
+        <color name="income_light">#E8F5E9</color>
+        <color name="expense_light">#FFEBEE</color>
+
+        <color name="button_background">#F5F5F5</color>
+
+        <!-- Investment colors -->
+        <color name="investment_color">#FF9800</color>  <!-- Orange -->
+        <color name="investment_color_light">#FFF3E0</color>
+        <color name="investment_color_dark">#F57C00</color>
+        <!-- Error Color -->
+        <color name="error_color">#F44336</color>
+
+        <!-- Add to res/values/colors.xml -->
+        <color name="success_color">#4CAF50</color>
+        <color name="warning_color">#FF9800</color>
+        <color name="input_border">#E0E0E0</color>
+
+
+        <!-- Income colors -->
+        <color name="income_dark">#388E3C</color>
+
+        <!-- Financial Colors -->
+        <color name="income_color">#4CAF50</color>
+        <color name="expense_color">#F44336</color>
+        <color name="savings_color">#9C27B0</color>
+        <color name="loan_color">#FF9800</color>
+        <color name="calendar_color">#00BCD4</color>
+
+        <!-- Status Colors -->
+        <color name="pending_color">#FF9800</color>
+        <color name="paid_color">#4CAF50</color>
+
+        <!-- Progress Bar -->
+        <color name="progress_background">#E0E0E0</color>
+
+        <!-- Divider Color -->
+        <color name="divider_color">#E0E0E0</color>
+        <color name="black">#000000</color>
+
+        <color name="dark_grey_background">#121212</color>
+        <color name="card_background">#1A1A1A</color>
+        <color name="green_accent">#3DDC84</color>
+        <color name="blue_icon_bg">#3498DB</color>
+        <color name="green_icon_bg">#2ECC71</color>
+
+        <!-- Accent Colors -->
+        <color name="accent_green">#27AE60</color>
+        <color name="accent_red">#E74C3C</color>
+        <color name="accent_orange">#F39C12</color>
+        <color name="accent_purple">#8E44AD</color>
+        <color name="accent_teal">#16A085</color>
+
+        <color name="surface_color">#FFFFFF</color>
+
+
+
+        <color name="info_color">#3498DB</color>
+
+        <!-- Shadow -->
+        <color name="shadow_color">#1A000000</color>
+
+        <color name="background_gradient">#F8FAFF</color>
+
+        <!-- Balance Card Colors -->
+        <color name="balance_card_1">#7209B7</color>
+        <color name="balance_card_2">#F72585</color>
+        <color name="balance_card_3">#4CC9F0</color>
+
+        <!-- Action Icon Colors -->
+        <color name="categories_color">#7209B7</color>
+        <color name="statistics_color">#FFD166</color>
+        <color name="reports_color">#118AB2</color>
+
+        <!-- Status Colors -->
+        <color name="progress_foreground">#4CC9F0</color>
+
+        <!-- colors.xml -->
+        <color name="more_color">#757575</color>
+
+        <color name="transparent">#00000000</color>
+
+        <color name="switch_track">#E0E0E0</color>
+
+        <color name="transport_color">#2196F3</color>
+        <color name="shopping_color">#9C27B0</color>
+        <color name="bills_color">#3F51B5</color>
+        <color name="entertainment_color">#E91E63</color>
+        <color name="health_color">#00BCD4</color>
+
+        <color name="food_color">#FF9800</color>
+        <!-- Switch track color -->
+        <color name="amber">#FFC107</color>
+        <color name="healthcare_color">#F44336</color> <!-- Red -->
+        <color name="education_color">#3F51B5</color> <!-- Indigo -->
+        <color name="home_color">#FF5722</color>
+        <color name="utilities_color">#009688</color>
+        <!-- Expense colors -->
+        <color name="expense_dark">#D32F2F</color>
+
+        <!-- Additional colors -->
+        <color name="color_1">#FF5252</color>
+        <color name="color_2">#FF4081</color>
+        <color name="color_3">#E040FB</color>
+        <color name="color_4">#7C4DFF</color>
+        <color name="color_5">#536DFE</color>
+        <color name="color_6">#448AFF</color>
+        <color name="color_7">#40C4FF</color>
+        <color name="color_8">#18FFFF</color>
+        <color name="color_9">#64FFDA</color>
+        <color name="color_10">#69F0AE</color>
+        <color name="color_11">#B2FF59</color>
+        <color name="color_12">#EEFF41</color>
+        <color name="color_13">#FFFF00</color>
+        <color name="color_14">#FFD740</color>
+        <color name="color_15">#FFAB40</color>
+        <color name="color_16">#FF6E40</color>
+        <color name="color_17">#FF3D00</color>
+        <color name="color_18">#795548</color>
+        <color name="color_19">#9E9E9E</color>
+        <color name="color_20">#607D8B</color>
+
+        <!-- Basic colors -->
+        <color name="primary">#6750A4</color>
+        <color name="secondary">#625B71</color>
+        <color name="background">#FFFBFE</color>
+        <color name="surface">#FFFBFE</color>
+        <color name="error">#B3261E</color>
+
+        <!-- Add the missing colors here -->
+        <color name="home_maintenance_color">#795548</color>  <!-- Brown (using color_18) -->
+        <color name="personal_care_color">#FFC107</color>    <!-- Amber -->
+        <color name="travel_color">#673AB7</color>          <!-- Deep Purple (new) -->
+        <color name="insurance_color">#00BCD4</color>       <!-- Cyan -->
+        <color name="taxes_color">#607D8B</color>           <!-- Blue Grey (using color_20) -->
+
+        <!-- Add these additional category colors for completeness -->
+        <color name="gifts_color">#E91E63</color>           <!-- Pink -->
+        <color name="business_color">#3F51B5</color>        <!-- Indigo -->
+        <color name="freelance_color">#FF9800</color>       <!-- Orange -->
+        <color name="salary_color">#4CAF50</color>          <!-- Green -->
+        <color name="investment_income_color">#9C27B0</color> <!-- Purple -->
+        <color name="other_income_color">#795548</color>    <!-- Brown -->
+        <color name="other_expense_color">#9E9E9E</color>   <!-- Grey -->
+
+        <!-- Add missing basic colors -->
+        <color name="green">#4CAF50</color>
+        <color name="red">#F44336</color>
+
+
+        <color name="colorPrimary" />
+        <color name="light_gray" />
+        <color name="category_badge_color" />
+        <color name="warning_orange" />
+
+        <color name="fixed_payment_color">#FF9800</color>
+
+        <color name="savings_light">#E3F2FD</color>
+
+        <color name="warning_light">#FFF3E0</color>
+        <color name="success_light">#E8F5E9</color>
+        <color name="orange" />
+        <color name="unread_notification_bg">#E8F5E9</color>
+
+
+        <!-- Light theme colors -->
+        <color name="purple_500">#6200EE</color>
+        <color name="purple_700">#3700B3</color>
+        <color name="teal_200">#03DAC5</color>
+        <color name="teal_700">#018786</color>
+
+        <!-- Custom colors -->
+        <color name="background_light">#FFFFFFFF</color>
+        <color name="surface_light">#FFFFFFFF</color>
+        <color name="text_primary_light">#DE000000</color>
+        <color name="text_secondary_light">#8A000000</color>
+        <color name="card_background_light">#FFFFFFFF</color>
+
+
+        <!-- Dark theme colors -->
+        <color name="purple_200">#BB86FC</color>
+
+
+        <!-- Custom dark colors -->
+        <color name="background_dark">#121212</color>
+        <color name="surface_dark">#1E1E1E</color>
+        <color name="text_primary_dark">#FFFFFFFF</color>
+        <color name="text_secondary_dark">#B3FFFFFF</color>
+        <color name="card_background_dark">#1E1E1E</color>
+
+
+
+
+    <!-- Pink Theme Colors -->
+    <color name="pink_500">#E91E63</color>
+    <color name="pink_700">#C2185B</color>
+    <color name="light_pink_200">#F48FB1</color>
+    <color name="light_pink_700">#AD1457</color>
+    <color name="light_pink_50">#FCE4EC</color>
+    <color name="light_pink_100">#F8BBD0</color>
+
+    <!-- Purple Theme Colors -->
+    <color name="deep_purple_200">#B39DDB</color>
+    <color name="deep_purple_700">#512DA8</color>
+    <color name="light_purple_50">#EDE7F6</color>
+    <color name="light_purple_100">#D1C4E9</color>
+
+    <!-- Material 3 Colors -->
+    <color name="material_primary">#6750A4</color>
+    <color name="material_primary_dark">#5E4991</color>
+    <color name="material_primary_light">#D0BCFF</color>
+    <color name="material_secondary">#625B71</color>
+    <color name="material_secondary_dark">#58516A</color>
+    <color name="material_secondary_light">#CCC2DC</color>
+
     <!-- Primary Colors -->
-    <color name="primary_color">#2196F3</color>
-    <color name="primary_dark">#1976D2</color>
-    <color name="primary_light">#BBDEFB</color>
-
-    <!-- Background Colors -->
-    <color name="background_color">#F5F5F5</color>
-    <color name="white">#FFFFFF</color>
-
-    <!-- Text Colors -->
-    <color name="primary_text_color">#212121</color>
-    <color name="secondary_text_color">#757575</color>
-    <color name="hint_text_color">#9E9E9E</color>
-
-    <!-- Status Bar Color -->
-    <color name="status_bar_color">#1976D2</color>
-
-    <color name="income_light">#E8F5E9</color>
-    <color name="expense_light">#FFEBEE</color>
-
-    <color name="button_background">#F5F5F5</color>
-
-    <!-- Investment colors -->
-    <color name="investment_color">#FF9800</color>  <!-- Orange -->
-    <color name="investment_color_light">#FFF3E0</color>
-    <color name="investment_color_dark">#F57C00</color>
-    <!-- Error Color -->
-    <color name="error_color">#F44336</color>
-
-    <!-- Add to res/values/colors.xml -->
-    <color name="success_color">#4CAF50</color>
-    <color name="warning_color">#FF9800</color>
-    <color name="input_border">#E0E0E0</color>
+    <color name="primary_color">#6200EE</color>
+    <color name="primary_dark">#3700B3</color>
+    <color name="primary_light">#BB86FC</color>
+    <color name="status_bar_color">#3700B3</color>
 
 
-    <!-- Income colors -->
+    <!-- Light Theme Colors -->
+    <color name="light_primary">#6200EE</color>
+    <color name="light_primary_variant">#3700B3</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_secondary">#03DAC6</color>
+    <color name="light_secondary_variant">#018786</color>
+    <color name="light_on_secondary">#000000</color>
+    <color name="light_background">#FFFFFF</color>
+    <color name="light_on_background">#000000</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_on_surface">#000000</color>
+    <color name="light_error">#B00020</color>
+    <color name="light_on_error">#FFFFFF</color>
 
-    <color name="income_dark">#388E3C</color>
+    <!-- Dark Theme Colors -->
+    <color name="dark_primary">#BB86FC</color>
+    <color name="dark_primary_variant">#3700B3</color>
+    <color name="dark_on_primary">#000000</color>
+    <color name="dark_secondary">#03DAC6</color>
+    <color name="dark_secondary_variant">#03DAC6</color>
+    <color name="dark_on_secondary">#000000</color>
+    <color name="dark_on_background">#FFFFFF</color>
+    <color name="dark_on_surface">#FFFFFF</color>
+    <color name="dark_error">#CF6679</color>
+    <color name="dark_on_error">#000000</color>
 
-    <!-- Input border -->
+    <!-- Blue Theme Colors -->
+    <color name="blue_primary">#2196F3</color>
+    <color name="blue_primary_variant">#1976D2</color>
+    <color name="blue_secondary">#FF9800</color>
+    <color name="blue_secondary_variant">#F57C00</color>
+    <color name="blue_background">#E3F2FD</color>
 
-
-    <!-- Financial Colors -->
-    <color name="income_color">#4CAF50</color>
-    <color name="expense_color">#F44336</color>
-    <color name="savings_color">#9C27B0</color>
-    <color name="loan_color">#FF9800</color>
-    <color name="calendar_color">#00BCD4</color>
-
-    <!-- Status Colors -->
-
-    <color name="pending_color">#FF9800</color>
-    <color name="paid_color">#4CAF50</color>
-
-    <!-- Progress Bar -->
-    <color name="progress_background">#E0E0E0</color>
-
-    <!-- Divider Color -->
-    <color name="divider_color">#E0E0E0</color>
-    <color name="black">#000000</color>
-
-    <color name="dark_grey_background">#121212</color>
-    <color name="card_background">#1A1A1A</color>
-    <color name="green_accent">#3DDC84</color>
-    <color name="blue_icon_bg">#3498DB</color>
-    <color name="green_icon_bg">#2ECC71</color>
+    <!-- Green Theme Colors -->
+    <color name="green_primary">#4CAF50</color>
+    <color name="green_primary_variant">#388E3C</color>
+    <color name="green_secondary">#FFC107</color>
+    <color name="green_secondary_variant">#FFA000</color>
+    <color name="green_background">#E8F5E9</color>
 
 
 
-    <!-- Accent Colors -->
-    <color name="accent_green">#27AE60</color>
-    <color name="accent_red">#E74C3C</color>
-    <color name="accent_orange">#F39C12</color>
-    <color name="accent_purple">#8E44AD</color>
-    <color name="accent_teal">#16A085</color>
-
-
-    <color name="surface_color">#FFFFFF</color>
-
-    <!-- Text Colors -->
-    <color name="text_primary">#2C3E50</color>
-    <color name="text_secondary">#7F8C8D</color>
-    <color name="text_hint">#95A5A6</color>
-    <color name="text_white">#FFFFFF</color>
-
-
-    <color name="info_color">#3498DB</color>
-
-
-    <!-- Shadow -->
-    <color name="shadow_color">#1A000000</color>
 
 
 
-    <color name="background_gradient">#F8FAFF</color>
-
-    <!-- Balance Card Colors -->
-    <color name="balance_card_1">#7209B7</color>
-    <color name="balance_card_2">#F72585</color>
-    <color name="balance_card_3">#4CC9F0</color>
-
-    <!-- Action Icon Colors -->
-
-    <color name="categories_color">#7209B7</color>
-    <color name="statistics_color">#FFD166</color>
-    <color name="reports_color">#118AB2</color>
-
-    <!-- Text Colors -->
 
 
-    <!-- Status Colors -->
-
-    <color name="progress_foreground">#4CC9F0</color>
-
-    <!-- colors.xml -->
-    <color name="more_color">#757575</color>
+    <!-- UI Colors -->
 
 
-    <color name="transparent">#00000000</color>
+    <!-- Button Colors -->
+    <color name="button_primary">#2196F3</color>
+    <color name="button_secondary">#FF9800</color>
+    <color name="button_success">#4CAF50</color>
+    <color name="button_danger">#F44336</color>
+    <color name="button_disabled">#E0E0E0</color>
+    <color name="button_text">#FFFFFF</color>
 
-    <color name="switch_track">#E0E0E0</color>
+    <!-- Chart Colors -->
+    <color name="chart_color_1">#FF5252</color>
+    <color name="chart_color_2">#FF4081</color>
+    <color name="chart_color_3">#E040FB</color>
+    <color name="chart_color_4">#7C4DFF</color>
+    <color name="chart_color_5">#536DFE</color>
+    <color name="chart_color_6">#448AFF</color>
+    <color name="chart_color_7">#40C4FF</color>
+    <color name="chart_color_8">#18FFFF</color>
+    <color name="chart_color_9">#64FFDA</color>
+    <color name="chart_color_10">#69F0AE</color>
 
-    <color name="transport_color">#2196F3</color>
-    <color name="shopping_color">#9C27B0</color>
-    <color name="bills_color">#3F51B5</color>
-    <color name="entertainment_color">#E91E63</color>
-    <color name="health_color">#00BCD4</color>
-    <color name="education_color">#009688</color>
-    <color name="food_color">#FF9800</color>
-    <!-- Switch track color -->
-    <color name="amber">#FFC107</color>
+
+
+
+    <!-- Secondary Colors -->
+    <color name="secondary_color">#FF9800</color>
+    <color name="secondary_dark">#F57C00</color>
+    <color name="secondary_light">#FFE0B2</color>
+
+
+
+    <!-- List Item Colors -->
+    <color name="list_item_background">#FFFFFF</color>
+    <color name="list_item_selected">#E3F2FD</color>
+    <color name="list_item_pressed">#F5F5F5</color>
+
+    <!-- Navigation Colors -->
+    <color name="navigation_background">#FFFFFF</color>
+    <color name="navigation_selected">#2196F3</color>
+    <color name="navigation_text">#757575</color>
+    <color name="navigation_text_selected">#2196F3</color>
+
+    <!-- Tab Colors -->
+    <color name="tab_background">#FFFFFF</color>
+    <color name="tab_selected">#2196F3</color>
+    <color name="tab_unselected">#757575</color>
+    <color name="tab_indicator">#2196F3</color>
+
+    <!-- Splash Screen Colors -->
+    <color name="splash_background">#2196F3</color>
+    <color name="splash_text">#FFFFFF</color>
+
+    <!-- Loading Colors -->
+    <color name="loading_background">#80000000</color>
+    <color name="loading_progress">#FFFFFF</color>
+
+    <!-- Toast Colors -->
+    <color name="toast_success">#4CAF50</color>
+    <color name="toast_error">#F44336</color>
+    <color name="toast_warning">#FF9800</color>
+    <color name="toast_info">#2196F3</color>
+    <color name="toast_text">#FFFFFF</color>
+
+
+
+
+    <!-- Dark Theme Button Colors -->
+    <color name="dark_button_primary">#BB86FC</color>
+    <color name="dark_button_bg">#2A2A2A</color>
+    <color name="dark_button_text">#000000</color>
+
+
+
+        <!-- Outline color for border -->
+        <color name="outline_color">#E0E0E0</color>
+
+
+        <!-- Dark Theme Colors -->
+        <color name="dark_background">#121212</color>
+        <color name="dark_surface">#1E1E1E</color>
+
+
+
+        <!-- Blue Theme Colors -->
+        <color name="blue_500">#2196F3</color>
+        <color name="blue_700">#1976D2</color>
+        <color name="blue_200">#90CAF9</color>
+        <color name="light_blue_200">#81D4FA</color>
+        <color name="light_blue_700">#0288D1</color>
+        <color name="light_blue_50">#E1F5FE</color>
+        <color name="light_blue_100">#B3E5FC</color>
+
+        <!-- Green Theme Colors -->
+        <color name="green_500">#4CAF50</color>
+        <color name="green_700">#388E3C</color>
+        <color name="light_green_200">#C5E1A5</color>
+        <color name="light_green_700">#689F38</color>
+        <color name="light_green_50">#F1F8E9</color>
+        <color name="light_green_100">#DCEDC8</color>
+
+        <!-- Gray Colors -->
+        <color name="gray_100">#F5F5F5</color>
+        <color name="gray_200">#EEEEEE</color>
+        <color name="gray_300">#E0E0E0</color>
+        <color name="gray_500">#9E9E9E</color>
+        <color name="gray_600">#757575</color>
+
+        <!-- Dark Theme Colors -->
+        <color name="dark_surface_variant">#2D2D2D</color>
+        <color name="dark_surface_high">#363636</color>
+        <color name="surface_variant">#E7E0EC</color>
+        <color name="dark_card_bg">#2D2D2D</color>
+        <color name="dark_input_bg">#363636</color>
+        <color name="dark_outline">#444444</color>
+        <color name="dark_divider">#333333</color>
+        <color name="dark_text_primary">#FFFFFF</color>
+        <color name="dark_text_secondary">#B0B0B0</color>
+        <color name="dark_text_hint">#888888</color>
+
+        <!-- Dark Theme Container Colors -->
+        <color name="dark_container_primary">#3700B3</color>
+        <color name="dark_container_secondary">#03DAC6</color>
+        <color name="dark_on_container_primary">#FFFFFF</color>
+        <color name="dark_on_container_secondary">#000000</color>
+
+        <!-- Material 3 Colors -->
+        <color name="md_theme_light_primary">#6750A4</color>
+        <color name="md_theme_light_onPrimary">#FFFFFF</color>
+        <color name="md_theme_light_primaryContainer">#EADDFF</color>
+        <color name="md_theme_light_onPrimaryContainer">#21005D</color>
+        <color name="md_theme_light_secondary">#625B71</color>
+        <color name="md_theme_light_onSecondary">#FFFFFF</color>
+        <color name="md_theme_light_secondaryContainer">#E8DEF8</color>
+        <color name="md_theme_light_onSecondaryContainer">#1D192B</color>
+        <color name="md_theme_light_surface">#FFFBFE</color>
+        <color name="md_theme_light_onSurface">#1C1B1F</color>
+        <color name="md_theme_light_surfaceVariant">#E7E0EC</color>
+        <color name="md_theme_light_onSurfaceVariant">#49454F</color>
+        <color name="md_theme_light_outline">#79747E</color>
+        <color name="md_theme_light_outlineVariant">#CAC4D0</color>
+        <color name="md_theme_light_background">#FFFBFE</color>
+        <color name="md_theme_light_error">#BA1A1A</color>
+        <color name="md_theme_light_onError">#FFFFFF</color>
+        <color name="md_theme_light_errorContainer">#FFDAD6</color>
+        <color name="md_theme_light_onErrorContainer">#410002</color>
+
+        <!-- Material 3 Dark Colors -->
+        <color name="md_theme_dark_primary">#D0BCFF</color>
+        <color name="md_theme_dark_onPrimary">#371E73</color>
+        <color name="md_theme_dark_primaryContainer">#4F378B</color>
+        <color name="md_theme_dark_onPrimaryContainer">#EADDFF</color>
+        <color name="md_theme_dark_secondary">#CCC2DC</color>
+        <color name="md_theme_dark_onSecondary">#332D41</color>
+        <color name="md_theme_dark_secondaryContainer">#4A4458</color>
+        <color name="md_theme_dark_onSecondaryContainer">#E8DEF8</color>
+        <color name="md_theme_dark_surface">#1C1B1F</color>
+        <color name="md_theme_dark_onSurface">#E6E1E5</color>
+        <color name="md_theme_dark_surfaceVariant">#49454F</color>
+        <color name="md_theme_dark_onSurfaceVariant">#CAC4D0</color>
+        <color name="md_theme_dark_outline">#938F99</color>
+        <color name="md_theme_dark_outlineVariant">#49454F</color>
+        <color name="md_theme_dark_background">#1C1B1F</color>
+        <color name="md_theme_dark_error">#FFB4AB</color>
+        <color name="md_theme_dark_onError">#690005</color>
+        <color name="md_theme_dark_errorContainer">#93000A</color>
+        <color name="md_theme_dark_onErrorContainer">#FFDAD6</color>
+
+        <!-- Text Colors -->
+        <color name="primary_text_color">#212121</color>
+        <color name="secondary_text_color">#757575</color>
+        <color name="hint_text_color">#9E9E9E</color>
+        <color name="text_primary">#2C3E50</color>
+        <color name="text_secondary">#7F8C8D</color>
+        <color name="text_hint">#95A5A6</color>
+        <color name="text_white">#FFFFFF</color>
+        <color name="text_gray">#757575</color>
+
+
+
+
+    <!-- Status Icon Colors -->
+    <color name="status_success_bg">#E8F5E9</color>
+    <color name="status_error_bg">#FFEBEE</color>
+    <color name="status_warning_bg">#FFF3E0</color>
+    <color name="gray" />
+    <color name="error_light" />
+    <color name="success" />
+    <color name="error_red" />
+    <color name="red_expense" />
+    <color name="gray_light" />
+
+
+
+
 </resources>

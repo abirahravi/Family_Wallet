@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background & surface -->
+    <color name="background_gradient">#121212</color>
+    <color name="background_color">#121212</color>
+    <color name="surface_color">#1E1E1E</color>
+    <color name="card_background">#1E1E1E</color>
+    <color name="white">#1E1E1E</color>               <!-- for card backgrounds -->
+    <color name="black">#FFFFFF</color>                <!-- for text that should be white on dark -->
+
+    <!-- Primary & accent -->
+    <color name="primary_color">#BB86FC</color>        <!-- Material dark primary -->
+    <color name="primary_dark">#3700B3</color>
+    <color name="primary_light">#BB86FC</color>
+
+    <!-- Balance cards – darker variants -->
+    <color name="balance_card_1">#9C27B0</color>       <!-- darker purple -->
+    <color name="balance_card_2">#C2185B</color>       <!-- darker pink -->
+    <color name="balance_card_3">#0288D1</color>       <!-- darker blue -->
+
+    <!-- Progress bar -->
+    <color name="progress_foreground">#03DAC6</color>  <!-- dark secondary -->
+    <color name="progress_background">#333333</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_hint">#888888</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Icon colors (light variants) -->
+    <color name="income_color">#81C784</color>         <!-- light green -->
+    <color name="expense_color">#E57373</color>        <!-- light red -->
+    <color name="categories_color">#B39DDB</color>     <!-- light purple -->
+    <color name="statistics_color">#FFD54F</color>     <!-- amber lighter -->
+    <color name="reports_color">#4FC3F7</color>        <!-- light blue -->
+    <color name="calendar_color">#4DD0E1</color>       <!-- cyan lighter -->
+
+    <!-- Divider / outline -->
+    <color name="divider_color">#333333</color>
+    <color name="outline_color">#444444</color>
+
+    <!-- Input fields -->
+    <color name="input_border">#555555</color>
+
+    <!-- Buttons -->
+    <color name="button_primary">#BB86FC</color>
+    <color name="button_text">#000000</color>
+    <color name="button_disabled">#444444</color>
+
+    <!-- Status colors -->
+    <color name="success_color">#81C784</color>
+    <color name="error_color">#E57373</color>
+    <color name="warning_color">#FFB74D</color>
+    <color name="info_color">#64B5F6</color>
+
+    <!-- Additional category colors (from your layout) -->
+    <color name="food_color">#FFB74D</color>
+    <color name="shopping_color">#CE93D8</color>
+    <color name="transport_color">#64B5F6</color>
+    <color name="entertainment_color">#F48FB1</color>
+    <color name="healthcare_color">#EF9A9A</color>
+    <color name="education_color">#9FA8DA</color>
+    <color name="home_color">#FFAB91</color>
+    <color name="utilities_color">#80CBC4</color>
+    <color name="salary_color">#A5D6A7</color>
+    <color name="other_income_color">#BCAAA4</color>
+    <color name="other_expense_color">#B0BEC5</color>
+
+
+
+    <!-- Transaction Amount Colors -->
+    <color name="green">#81C784</color>   <!-- Light green for income -->
+    <color name="red">#E57373</color>     <!-- Light red for expense -->
+</resources>

@@ -3,9 +3,7 @@ package com.example.family_wallet;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.DatePicker;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -15,14 +13,21 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
 
-public class AddIncomeActivity extends AppCompatActivity {
+public class AddIncomeActivity extends BaseActivity {
 
     // UI Components
     private ImageView backButton;
@@ -31,14 +36,25 @@ public class AddIncomeActivity extends AppCompatActivity {
     private Spinner incomeSourceSpinner, paymentMethodSpinner;
     private MaterialButton saveButton;
 
+    // Firebase
+    private FirebaseFirestore db;
+    private FirebaseAuth auth;
+    private FirebaseUser currentUser;
+
     // Data
     private Calendar selectedDate;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
+    private final SimpleDateFormat dbDateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_income);
+
+        // Initialize Firebase
+        db = FirebaseFirestore.getInstance();
+        auth = FirebaseAuth.getInstance();
+        currentUser = auth.getCurrentUser();
 
         initializeViews();
         setupClickListeners();
@@ -70,7 +86,7 @@ public class AddIncomeActivity extends AppCompatActivity {
         });
 
         // Save button
-        saveButton.setOnClickListener(v -> saveIncome());
+        saveButton.setOnClickListener(v -> saveIncomeToFirebase());
     }
 
     private void setupSpinners() {
@@ -83,7 +99,8 @@ public class AddIncomeActivity extends AppCompatActivity {
         incomeSources.add("Rental Income");
         incomeSources.add("Bonus");
         incomeSources.add("Gift");
-        incomeSources.add("Other");
+        incomeSources.add("Refund");
+        incomeSources.add("Other Income");
 
         ArrayAdapter<String> incomeAdapter = new ArrayAdapter<>(
                 this,
@@ -138,7 +155,14 @@ public class AddIncomeActivity extends AppCompatActivity {
         datePickerDialog.show();
     }
 
-    private void saveIncome() {
+    private void saveIncomeToFirebase() {
+        // Check if user is logged in
+        if (currentUser == null) {
+            Toast.makeText(this, "User not logged in. Please login first.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         // Get input values
         String amountStr = amountInput.getText().toString().trim();
         String description = descriptionInput.getText().toString().trim();
@@ -148,14 +172,16 @@ public class AddIncomeActivity extends AppCompatActivity {
 
         // Validation
         if (amountStr.isEmpty()) {
-            Toast.makeText(this, "Please enter amount", Toast.LENGTH_SHORT).show();
+            amountInput.setError("Please enter amount");
+            amountInput.requestFocus();
             return;
         }
 
         try {
             double amount = Double.parseDouble(amountStr);
             if (amount <= 0) {
-                Toast.makeText(this, "Amount must be greater than 0", Toast.LENGTH_SHORT).show();
+                amountInput.setError("Amount must be greater than 0");
+                amountInput.requestFocus();
                 return;
             }
 
@@ -163,52 +189,252 @@ public class AddIncomeActivity extends AppCompatActivity {
                 description = incomeSource + " Income";
             }
 
-            // Format amount with currency symbol
-            String formattedAmount = String.format(Locale.getDefault(), "₹ %,.0f", amount);
+            // Generate unique ID for the income
+            String incomeId = UUID.randomUUID().toString();
 
-            // Create Income object (you can save to database here)
-            Income income = new Income(
-                    description,
-                    formattedAmount,
-                    date,
-                    incomeSource,
-                    paymentMethod
-            );
+            // Get current user details
+            String userId = currentUser.getUid();
+            String userEmail = currentUser.getEmail();
+            String userName = currentUser.getDisplayName();
 
-            // Save to database or shared preferences
-            saveIncomeToStorage(income);
+            if (userName == null || userName.isEmpty()) {
+                userName = "User";
+            }
 
-            // Show success message
-            Toast.makeText(this, "Income added successfully!", Toast.LENGTH_SHORT).show();
+            // Create timestamp
+            long timestamp = System.currentTimeMillis();
 
-            // Navigate back or clear form
-            clearForm();
+            // Format dates
+            String formattedDate = dateFormat.format(selectedDate.getTime());
+            String dbDate = dbDateFormat.format(selectedDate.getTime());
+
+            // Get month and year for querying
+            int month = selectedDate.get(Calendar.MONTH) + 1; // 1-12
+            int year = selectedDate.get(Calendar.YEAR);
+            String monthYear = String.format(Locale.getDefault(), "%04d-%02d", year, month);
+
+            // Create income data map for Firestore
+            Map<String, Object> incomeData = new HashMap<>();
+            incomeData.put("incomeId", incomeId);
+            incomeData.put("userId", userId);
+            incomeData.put("userEmail", userEmail);
+            incomeData.put("userName", userName);
+            incomeData.put("amount", amount);
+            incomeData.put("formattedAmount", String.format(Locale.getDefault(), "₹ %,.2f", amount));
+            incomeData.put("description", description);
+            incomeData.put("source", incomeSource);
+            incomeData.put("paymentMethod", paymentMethod);
+            incomeData.put("date", formattedDate);
+            incomeData.put("dbDate", dbDate);
+            incomeData.put("month", month);
+            incomeData.put("year", year);
+            incomeData.put("monthYear", monthYear);
+            incomeData.put("timestamp", timestamp);
+            incomeData.put("type", "income");
+            incomeData.put("createdAt", new Date());
+
+            // Show loading state
+            saveButton.setText("Saving...");
+            saveButton.setEnabled(false);
+
+            // Save to Firestore in "incomes" collection
+            db.collection("incomes")
+                    .document(incomeId)
+                    .set(incomeData)
+                    .addOnSuccessListener(aVoid -> {
+                        // Also save to user's personal incomes collection
+                        saveToUserIncomes(userId, incomeId, incomeData);
+                    })
+                    .addOnFailureListener(e -> {
+                        // Hide loading state
+                        saveButton.setText("Save Income");
+                        saveButton.setEnabled(true);
+
+                        Toast.makeText(AddIncomeActivity.this,
+                                "Failed to save income: " + e.getMessage(),
+                                Toast.LENGTH_SHORT).show();
+                    });
 
         } catch (NumberFormatException e) {
-            Toast.makeText(this, "Please enter a valid amount", Toast.LENGTH_SHORT).show();
+            amountInput.setError("Please enter a valid amount");
+            amountInput.requestFocus();
         }
     }
 
-    private void saveIncomeToStorage(Income income) {
-        // TODO: Implement your database logic here
-        // For now, just show a toast
-        String message = String.format(
-                "Income saved:\n%s\nAmount: %s\nDate: %s\nSource: %s\nMethod: %s",
-                income.getDescription(),
-                income.getAmount(),
-                income.getDate(),
-                income.getSource(),
-                income.getPaymentMethod()
-        );
+    private void saveToUserIncomes(String userId, String incomeId, Map<String, Object> incomeData) {
+        // Save to user's personal incomes collection for easier querying
+        db.collection("users")
+                .document(userId)
+                .collection("incomes")
+                .document(incomeId)
+                .set(incomeData)
+                .addOnSuccessListener(aVoid -> {
+                    // Also update user's total income
+                    updateUserTotalIncome(userId, (Double) incomeData.get("amount"));
+                })
+                .addOnFailureListener(e -> {
+                    // Hide loading state
+                    saveButton.setText("Save Income");
+                    saveButton.setEnabled(true);
 
-        // You can save to SharedPreferences, Room Database, or Firebase
-        // Example with SharedPreferences:
-        /*
-        SharedPreferences prefs = getSharedPreferences("income_data", MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString("last_income", message);
-        editor.apply();
-        */
+                    Toast.makeText(AddIncomeActivity.this,
+                            "Income saved but user data not updated: " + e.getMessage(),
+                            Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void updateUserTotalIncome(String userId, double incomeAmount) {
+        // Get current user document
+        db.collection("users")
+                .document(userId)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        // Get current total income
+                        double currentTotalIncome = 0.0;
+                        if (documentSnapshot.contains("totalIncome")) {
+                            currentTotalIncome = documentSnapshot.getDouble("totalIncome");
+                        }
+
+                        // Update total income
+                        double newTotalIncome = currentTotalIncome + incomeAmount;
+
+                        Map<String, Object> updates = new HashMap<>();
+                        updates.put("totalIncome", newTotalIncome);
+                        updates.put("lastIncomeAdded", new Date());
+
+                        // Update user document
+                        db.collection("users")
+                                .document(userId)
+                                .update(updates)
+                                .addOnSuccessListener(aVoid -> {
+                                    // Also update total balance
+                                    updateTotalBalance(userId, incomeAmount, "income");
+                                })
+                                .addOnFailureListener(e -> {
+                                    saveButton.setText("Save Income");
+                                    saveButton.setEnabled(true);
+
+                                    Toast.makeText(AddIncomeActivity.this,
+                                            "Income saved but total not updated",
+                                            Toast.LENGTH_SHORT).show();
+                                    clearForm();
+                                    finish();
+                                });
+                    } else {
+                        // Create user document if it doesn't exist
+                        Map<String, Object> userData = new HashMap<>();
+                        userData.put("totalIncome", incomeAmount);
+                        userData.put("totalBalance", incomeAmount);
+                        userData.put("lastIncomeAdded", new Date());
+                        userData.put("createdAt", new Date());
+
+                        db.collection("users")
+                                .document(userId)
+                                .set(userData)
+                                .addOnSuccessListener(aVoid -> {
+                                    saveButton.setText("Save Income");
+                                    saveButton.setEnabled(true);
+
+                                    Toast.makeText(AddIncomeActivity.this,
+                                            "Income added successfully!",
+                                            Toast.LENGTH_SHORT).show();
+                                    clearForm();
+                                    finish();
+                                })
+                                .addOnFailureListener(e -> {
+                                    saveButton.setText("Save Income");
+                                    saveButton.setEnabled(true);
+
+                                    Toast.makeText(AddIncomeActivity.this,
+                                            "Income saved but user profile not created",
+                                            Toast.LENGTH_SHORT).show();
+                                    clearForm();
+                                    finish();
+                                });
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    saveButton.setText("Save Income");
+                    saveButton.setEnabled(true);
+
+                    Toast.makeText(AddIncomeActivity.this,
+                            "Income saved but could not update total",
+                            Toast.LENGTH_SHORT).show();
+                    clearForm();
+                    finish();
+                });
+    }
+
+    private void updateTotalBalance(String userId, double amount, String type) {
+        db.collection("users")
+                .document(userId)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        double currentBalance = 0.0;
+                        if (documentSnapshot.contains("totalBalance")) {
+                            currentBalance = documentSnapshot.getDouble("totalBalance");
+                        }
+
+                        double newBalance;
+                        if (type.equals("income")) {
+                            newBalance = currentBalance + amount;
+                        } else {
+                            newBalance = currentBalance - amount;
+                        }
+
+                        Map<String, Object> updates = new HashMap<>();
+                        updates.put("totalBalance", newBalance);
+
+                        db.collection("users")
+                                .document(userId)
+                                .update(updates)
+                                .addOnSuccessListener(aVoid -> {
+                                    // Success - everything saved
+                                    saveButton.setText("Save Income");
+                                    saveButton.setEnabled(true);
+
+                                    Toast.makeText(AddIncomeActivity.this,
+                                            "Income added successfully!",
+                                            Toast.LENGTH_SHORT).show();
+
+                                    // Clear form and return to main activity
+                                    clearForm();
+                                    finish();
+                                })
+                                .addOnFailureListener(e -> {
+                                    saveButton.setText("Save Income");
+                                    saveButton.setEnabled(true);
+
+                                    Toast.makeText(AddIncomeActivity.this,
+                                            "Income saved but balance not updated",
+                                            Toast.LENGTH_SHORT).show();
+                                    clearForm();
+                                    finish();
+                                });
+                    } else {
+                        // This shouldn't happen as we already created user document
+                        saveButton.setText("Save Income");
+                        saveButton.setEnabled(true);
+
+                        Toast.makeText(AddIncomeActivity.this,
+                                "Income added successfully!",
+                                Toast.LENGTH_SHORT).show();
+                        clearForm();
+                        finish();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    saveButton.setText("Save Income");
+                    saveButton.setEnabled(true);
+
+                    Toast.makeText(AddIncomeActivity.this,
+                            "Income saved but could not update balance",
+                            Toast.LENGTH_SHORT).show();
+                    clearForm();
+                    finish();
+                });
     }
 
     private void clearForm() {
@@ -223,24 +449,75 @@ public class AddIncomeActivity extends AppCompatActivity {
 
     // Income model class
     public static class Income {
+        private String incomeId;
+        private String userId;
         private String description;
-        private String amount;
+        private double amount;
+        private String formattedAmount;
         private String date;
+        private String dbDate;
         private String source;
         private String paymentMethod;
+        private long timestamp;
+        private int month;
+        private int year;
 
-        public Income(String description, String amount, String date, String source, String paymentMethod) {
-            this.description = description;
-            this.amount = amount;
-            this.date = date;
-            this.source = source;
-            this.paymentMethod = paymentMethod;
+        public Income() {
+            // Required empty constructor for Firestore
         }
 
+        public Income(String incomeId, String userId, String description, double amount,
+                      String formattedAmount, String date, String dbDate, String source,
+                      String paymentMethod, long timestamp, int month, int year) {
+            this.incomeId = incomeId;
+            this.userId = userId;
+            this.description = description;
+            this.amount = amount;
+            this.formattedAmount = formattedAmount;
+            this.date = date;
+            this.dbDate = dbDate;
+            this.source = source;
+            this.paymentMethod = paymentMethod;
+            this.timestamp = timestamp;
+            this.month = month;
+            this.year = year;
+        }
+
+        // Getters and setters
+        public String getIncomeId() { return incomeId; }
+        public void setIncomeId(String incomeId) { this.incomeId = incomeId; }
+
+        public String getUserId() { return userId; }
+        public void setUserId(String userId) { this.userId = userId; }
+
         public String getDescription() { return description; }
-        public String getAmount() { return amount; }
+        public void setDescription(String description) { this.description = description; }
+
+        public double getAmount() { return amount; }
+        public void setAmount(double amount) { this.amount = amount; }
+
+        public String getFormattedAmount() { return formattedAmount; }
+        public void setFormattedAmount(String formattedAmount) { this.formattedAmount = formattedAmount; }
+
         public String getDate() { return date; }
+        public void setDate(String date) { this.date = date; }
+
+        public String getDbDate() { return dbDate; }
+        public void setDbDate(String dbDate) { this.dbDate = dbDate; }
+
         public String getSource() { return source; }
+        public void setSource(String source) { this.source = source; }
+
         public String getPaymentMethod() { return paymentMethod; }
+        public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+
+        public long getTimestamp() { return timestamp; }
+        public void setTimestamp(long timestamp) { this.timestamp = timestamp; }
+
+        public int getMonth() { return month; }
+        public void setMonth(int month) { this.month = month; }
+
+        public int getYear() { return year; }
+        public void setYear(int year) { this.year = year; }
     }
 }

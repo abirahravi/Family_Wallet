@@ -3,18 +3,24 @@ package com.example.family_wallet;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.family_wallet.models.LoginHistory;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
-public class LoginActivity extends AppCompatActivity {
+import java.util.HashMap;
+import java.util.Map;
+
+public class LoginActivity extends BaseActivity {
 
     // UI Components
     private TextInputEditText emailInput, passwordInput;
@@ -25,17 +31,22 @@ public class LoginActivity extends AppCompatActivity {
 
     // Firebase Authentication
     private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
 
     private boolean isEmailValid = false;
     private boolean isPasswordValid = false;
+
+    // Constants
+    private static final String TAG = "LoginActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Initialize Firebase Auth
+        // Initialize Firebase Auth and Firestore
         mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         // Initialize UI Components
         initializeViews();
@@ -192,14 +203,17 @@ public class LoginActivity extends AppCompatActivity {
                         // Login successful
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            // REMOVED EMAIL VERIFICATION CHECK
-                            // Directly navigate to MainActivity
+                            // Log successful login
+                            logLoginToHistory(true, "Email & Password", email);
+
                             Toast.makeText(LoginActivity.this,
                                     R.string.msg_login_success, Toast.LENGTH_SHORT).show();
                             navigateToMainActivity();
                         }
                     } else {
-                        // Login failed
+                        // Login failed - log failed attempt
+                        logFailedLogin(email);
+
                         Toast.makeText(LoginActivity.this,
                                 R.string.msg_login_failed, Toast.LENGTH_SHORT).show();
                         resetLoginButton();
@@ -207,6 +221,8 @@ public class LoginActivity extends AppCompatActivity {
                 })
                 .addOnFailureListener(e -> {
                     // Handle specific errors
+                    logFailedLogin(email);
+
                     String errorMessage = e.getMessage();
                     if (errorMessage != null) {
                         if (errorMessage.contains("no user record")) {
@@ -222,6 +238,148 @@ public class LoginActivity extends AppCompatActivity {
                 });
     }
 
+    /**
+     * Log login attempt to history - SUCCESSFUL LOGIN
+     */
+    private void logLoginToHistory(boolean success, String loginMethod, String emailAttempt) {
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser == null) {
+            Log.d(TAG, "User is null, cannot log login history");
+            return;
+        }
+
+        try {
+            // Get device info
+            String deviceModel = android.os.Build.MODEL;
+            String deviceBrand = android.os.Build.BRAND;
+            String androidVersion = "Android " + android.os.Build.VERSION.RELEASE;
+
+            // Get location (simulated - you can implement real location later)
+            String location = getCurrentLocation();
+
+            // Create login history object
+            LoginHistory loginHistory = new LoginHistory(
+                    deviceModel,
+                    deviceBrand,
+                    androidVersion,
+                    location,
+                    loginMethod,
+                    success
+            );
+
+            // Save to Firestore
+            Map<String, Object> loginMap = new HashMap<>();
+            loginMap.put("deviceModel", loginHistory.getDeviceModel());
+            loginMap.put("deviceBrand", loginHistory.getDeviceBrand());
+            loginMap.put("androidVersion", loginHistory.getAndroidVersion());
+            loginMap.put("location", loginHistory.getLocation());
+            loginMap.put("loginMethod", loginHistory.getLoginMethod());
+            loginMap.put("success", loginHistory.isSuccess());
+            loginMap.put("timestamp", loginHistory.getTimestamp());
+            loginMap.put("emailAttempt", emailAttempt); // Email used in login attempt
+
+            db.collection("users")
+                    .document(currentUser.getUid())
+                    .collection("login_history")
+                    .add(loginMap)
+                    .addOnSuccessListener(documentReference -> {
+                        Log.d(TAG, "Login logged to history: " + (success ? "SUCCESS" : "FAILED"));
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e(TAG, "Error logging login: ", e);
+                    });
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error in logLoginToHistory: ", e);
+        }
+    }
+
+    /**
+     * Log failed login attempt - For NON-EXISTENT users
+     */
+    private void logFailedLogin(String emailAttempt) {
+        try {
+            // Get device info
+            String deviceModel = android.os.Build.MODEL;
+            String deviceBrand = android.os.Build.BRAND;
+            String androidVersion = "Android " + android.os.Build.VERSION.RELEASE;
+
+            // Get location (simulated)
+            String location = getCurrentLocation();
+
+            // Create login history object for failed attempt
+            LoginHistory loginHistory = new LoginHistory(
+                    deviceModel,
+                    deviceBrand,
+                    androidVersion,
+                    location,
+                    "Email & Password",
+                    false // Failed
+            );
+
+            // Save to Firestore in a special collection for failed attempts
+            Map<String, Object> loginMap = new HashMap<>();
+            loginMap.put("deviceModel", loginHistory.getDeviceModel());
+            loginMap.put("deviceBrand", loginHistory.getDeviceBrand());
+            loginMap.put("androidVersion", loginHistory.getAndroidVersion());
+            loginMap.put("location", loginHistory.getLocation());
+            loginMap.put("loginMethod", loginHistory.getLoginMethod());
+            loginMap.put("success", loginHistory.isSuccess());
+            loginMap.put("timestamp", loginHistory.getTimestamp());
+            loginMap.put("emailAttempt", emailAttempt);
+            loginMap.put("userId", "unknown"); // No user ID for failed attempts
+
+            // Save to a separate collection for failed login attempts
+            db.collection("failed_login_attempts")
+                    .add(loginMap)
+                    .addOnSuccessListener(documentReference -> {
+                        Log.d(TAG, "Failed login logged: " + emailAttempt);
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e(TAG, "Error logging failed login: ", e);
+                    });
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error in logFailedLogin: ", e);
+        }
+    }
+
+    /**
+     * Get current location (simulated - replace with real implementation)
+     */
+    private String getCurrentLocation() {
+        // Simulated location - In real app, use:
+        // 1. FusedLocationProviderClient for GPS location
+        // 2. Network location provider
+        // 3. Or use IP-based location services
+
+        // For now, return a simulated location
+        return "Unknown Location";
+
+        /*
+        // Real implementation example:
+        // Add these permissions to AndroidManifest.xml:
+        // <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+        // <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+        FusedLocationProviderClient fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return "Location permission required";
+        }
+
+        fusedLocationClient.getLastLocation()
+            .addOnSuccessListener(this, location -> {
+                if (location != null) {
+                    double latitude = location.getLatitude();
+                    double longitude = location.getLongitude();
+                    return "Lat: " + latitude + ", Lon: " + longitude;
+                }
+            });
+        */
+    }
+
     private void resetLoginButton() {
         loginButton.setEnabled(true);
         loginButton.setText(R.string.login_button);
@@ -233,5 +391,11 @@ public class LoginActivity extends AppCompatActivity {
         startActivity(intent);
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Clean up if needed
     }
 }

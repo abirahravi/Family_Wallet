@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-public class SignUpActivity extends AppCompatActivity {
+public class SignUpActivity extends BaseActivity {
 
     private TextInputEditText nameInput, emailInput, phoneInput, passwordInput, confirmPasswordInput;
     private TextInputLayout nameInputLayout, emailInputLayout, phoneInputLayout, passwordInputLayout, confirmPasswordInputLayout;
@@ -278,10 +278,62 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private void performRegistration() {
+
         String name = nameInput.getText().toString().trim();
         String email = emailInput.getText().toString().trim();
         String phone = phoneInput.getText().toString().trim();
         String password = passwordInput.getText().toString().trim();
+
+        // 🔹 Basic validation
+        if (name.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (password.length() < 6) {
+            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 🔹 Firebase Authentication
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+
+                    if (task.isSuccessful()) {
+
+                        FirebaseUser firebaseUser = mAuth.getCurrentUser();
+
+                        if (firebaseUser != null) {
+
+                            // 🔹 Save user data to Firestore
+                            saveUserToFirestore(firebaseUser.getUid(), name, email, phone);
+
+                            // 🔹 Save name locally for dashboard
+                            getSharedPreferences("FamilyWalletPrefs", MODE_PRIVATE)
+                                    .edit()
+                                    .putString("username", name)
+                                    .apply();
+
+                            Toast.makeText(
+                                    this,
+                                    getString(R.string.msg_registration_success),
+                                    Toast.LENGTH_LONG
+                            ).show();
+
+                            navigateToMainActivity();
+                        }
+
+                    } else {
+                        Toast.makeText(
+                                this,
+                                "Registration failed: " + task.getException().getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+
+                }); // ✅ THIS LINE WAS MISSING
+
+
 
         // Show loading state
         registerButton.setEnabled(false);

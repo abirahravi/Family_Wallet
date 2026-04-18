@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ============ LIGHT THEME (DAY) ============ -->
+    <style name="Theme.FamilyWallet" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Primary Colors -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Surface Colors -->
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="android:windowBackground">@color/white</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/white</item>
+
+        <!-- Status Bar -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Theme attributes for layout references -->
+        <item name="colorSurfaceVariant">@color/gray_100</item>
+        <item name="colorOnSurfaceVariant">@color/gray_600</item>
+        <item name="colorError">@color/md_theme_light_error</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer</item>
+        <item name="colorOnError">@color/md_theme_light_onError</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer</item>
+
+        <!-- Material Components -->
+        <item name="materialButtonStyle">@style/Widget.FamilyWallet.Button.Light</item>
+        <item name="textInputStyle">@style/Widget.FamilyWallet.TextInputLayout.Light</item>
+    </style>
+
+    <!-- ============ DARK THEME (NIGHT) ============ -->
+    <style name="Theme.FamilyWallet.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Primary Colors -->
+        <item name="colorPrimary">@color/purple_200</item>
+        <item name="colorOnPrimary">@color/black</item>
+
+        <!-- Surface Colors -->
+        <item name="colorSurface">@color/dark_background</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:windowBackground">@color/dark_background</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/dark_background</item>
+
+        <!-- Theme attributes for layout references -->
+        <item name="colorSurfaceVariant">@color/dark_card_bg</item>
+        <item name="colorOnSurfaceVariant">@color/gray_300</item>
+        <item name="colorError">@color/md_theme_dark_error</item>
+        <item name="colorErrorContainer">@color/md_theme_dark_errorContainer</item>
+        <item name="colorOnError">@color/md_theme_dark_onError</item>
+        <item name="colorOnErrorContainer">@color/md_theme_dark_onErrorContainer</item>
+
+        <!-- Status Bar -->
+        <item name="android:statusBarColor">@color/dark_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Material Components -->
+        <item name="materialButtonStyle">@style/Widget.FamilyWallet.Button.Dark</item>
+        <item name="textInputStyle">@style/Widget.FamilyWallet.TextInputLayout.Dark</item>
+
+        <!-- Override text colors -->
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/gray_300</item>
+        <item name="android:textColorTertiary">@color/gray_500</item>
+        <item name="android:textColorHint">@color/gray_500</item>
+    </style>
+
+    <!-- ============ COMPONENT STYLES ============ -->
+
+    <!-- Light Theme Button -->
+    <style name="Widget.FamilyWallet.Button.Light" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@color/purple_500</item>
+    </style>
+
+    <!-- Dark Theme Button -->
+    <style name="Widget.FamilyWallet.Button.Dark" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/black</item>
+        <item name="backgroundTint">@color/purple_200</item>
+    </style>
+
+    <!-- Light Theme Text Input -->
+    <style name="Widget.FamilyWallet.TextInputLayout.Light"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:textColorHint">@color/gray_600</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="boxStrokeColor">@color/outline_color</item>
+    </style>
+
+    <!-- Dark Theme Text Input -->
+    <style name="Widget.FamilyWallet.TextInputLayout.Dark"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:textColorHint">@color/gray_300</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="boxStrokeColor">@color/gray_500</item>
+        <item name="boxBackgroundColor">@color/dark_input_bg</item>
+    </style>
+
+    <!-- ============ OTHER THEMES ============ -->
+
+    <!-- Blue Theme -->
+    <style name="Theme.FamilyWallet.Blue" parent="Theme.FamilyWallet">
+        <item name="colorPrimary">@color/blue_500</item>
+        <item name="android:windowBackground">@color/light_blue_50</item>
+    </style>
+
+    <!-- Green Theme -->
+    <style name="Theme.FamilyWallet.Green" parent="Theme.FamilyWallet">
+        <item name="colorPrimary">@color/green_500</item>
+        <item name="android:windowBackground">@color/light_green_50</item>
+    </style>
+
+    <!-- High Contrast Theme -->
+    <style name="Theme.FamilyWallet.HighContrast" parent="Theme.FamilyWallet">
+        <item name="colorPrimary">@color/black</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+
+    <!-- Splash Theme -->
+
+    <style name="SettingItemLayout"></style>
+    <!-- res/values/styles.xml -->
+
+        <!-- Base App Theme -->
+
+
+
+        <!-- Splash Theme - separate theme -->
+        <style name="Theme.FamilyWallet.Splash" parent="Theme.FamilyWallet">
+            <item name="android:windowBackground">@drawable/splash_background</item>
+            <item name="android:windowFullscreen">true</item>
+        </style>
+
+
+</resources>
